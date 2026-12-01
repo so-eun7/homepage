@@ -1,10 +1,23 @@
-// 조건을 모두 만족하는 메뉴만 남깁니다. 이하·이상 모두 경계값을 포함해요.
+// 조건을 만족하는 메뉴만 남깁니다. 이하·이상 모두 경계값을 포함해요.
 function filterRecommendations(menus, criteria) {
   return menus.filter(menu => {
+    // 1. 예산 조건 체크 (AND: 예산은 반드시 맞춰야 함)
     const budgetOK = criteria.budgetMode === 'min' ? menu.price >= criteria.budget : menu.price <= criteria.budget;
-    return budgetOK && menu.times.includes(criteria.time) &&
-      criteria.categories.every(category => menu.categories.includes(category)) &&
-      criteria.tastes.every(taste => menu.tastes.includes(taste));
+    
+    // 2. 식사 시간 체크 (AND: 선택한 시간대에 맞는 메뉴여야 함)
+    const timeOK = menu.times.includes(criteria.time);
+
+    // 3. 음식 카테고리 체크 (OR: 선택한 카테고리 중 하나라도 포함되면 OK)
+    const categoryOK = criteria.categories.length === 0 || 
+                       criteria.categories.some(category => menu.categories.includes(category));
+
+    // 4. 음식 취향 체크 (OR: 선택한 취향 중 하나라도 포함되면 OK)
+    // 기존 .every()를 .some()으로 변경하여 "매콤한 것 또는 느끼한 것"을 찾게 만듭니다.
+    const tasteOK = criteria.tastes.length === 0 || 
+                    criteria.tastes.some(taste => menu.tastes.includes(taste));
+
+    // 모든 조건(예산, 시간, 카테고리, 취향)이 충족된 메뉴만 반환
+    return budgetOK && timeOK && categoryOK && tasteOK;
   });
 }
 
