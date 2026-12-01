@@ -1,22 +1,33 @@
-// 조건을 만족하는 메뉴만 남깁니다. 이하·이상 모두 경계값을 포함해요.
+// 조건을 모두 만족하는 메뉴만 남깁니다.
 function filterRecommendations(menus, criteria) {
-  return menus.filter(menu => {
-    // 1. 예산 조건 체크 (AND: 예산은 반드시 맞춰야 함)
-    const budgetOK = criteria.budgetMode === 'min' ? menu.price >= criteria.budget : menu.price <= criteria.budget;
-    
-    // 2. 식사 시간 체크 (AND: 선택한 시간대에 맞는 메뉴여야 함)
-    const timeOK = menu.times.includes(criteria.time);
+  return menus.filter((menu) => {
+    // 1. 예산 조건 (AND: 반드시 예산 범위 내에 있어야 함)
+    const budgetOK =
+      criteria.budgetMode === "min"
+        ? menu.price >= criteria.budget
+        : menu.price <= criteria.budget;
 
-    // 3. 음식 카테고리 체크 (OR: 선택한 카테고리 중 하나라도 포함되면 OK)
-    const categoryOK = criteria.categories.length === 0 || 
-                       criteria.categories.some(category => menu.categories.includes(category));
+    // 2. 식사 시간 조건 (AND: 선택한 시간대에 해당 메뉴가 있어야 함)
+    // 만약 시간을 선택하지 않았을 때도 결과가 나오게 하려면 아래처럼 수정 가능합니다.
+    const timeOK = 
+      !criteria.time || menu.times.includes(criteria.time);
 
-    // 4. 음식 취향 체크 (OR: 선택한 취향 중 하나라도 포함되면 OK)
-    // 기존 .every()를 .some()으로 변경하여 "매콤한 것 또는 느끼한 것"을 찾게 만듭니다.
-    const tasteOK = criteria.tastes.length === 0 || 
-                    criteria.tastes.some(taste => menu.tastes.includes(taste));
+    // 3. 음식 카테고리 조건 (OR: 선택한 카테고리 중 하나라도 포함되면 OK)
+    const categoryOK =
+      criteria.categories.length === 0 ||
+      criteria.categories.some((category) =>
+        menu.categories.includes(category)
+      );
 
-    // 모든 조건(예산, 시간, 카테고리, 취향)이 충족된 메뉴만 반환
+    // 4. 음식 취향 조건 (OR: 선택한 취향 중 하나라도 포함되면 OK)
+    // 이 부분이 질문하신 핵심 수정 사항입니다!
+    const tasteOK =
+      criteria.tastes.length === 0 ||
+      criteria.tastes.some((taste) => menu.tastes.includes(taste));
+
+    // [결과 결정]
+    // 예산, 시간, 카테고리, 취향 조건을 모두 통과해야 함.
+    // 단, 취향/카테고리는 내부적으로 'OR' 로 작동하므로 매우 유연하게 검색됩니다.
     return budgetOK && timeOK && categoryOK && tasteOK;
   });
 }
