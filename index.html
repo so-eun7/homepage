@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="예산과 취향에 맞는 오늘의 메뉴를 찾아보세요.">
+  <title>오늘 뭐 먹지? | 홈</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <script src="./js/intro.js" data-page="home"></script>
+  <script src="./js/menu-data.js" defer></script>
+  <script src="./config.local.js" defer></script><script src="./js/config.js" defer></script><script src="./js/common.js" defer></script><script src="./js/cloud.js" defer></script>
+  <script src="./js/home.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="./index.html"><img src="./images/logo/food-logo.svg" alt="" class="logo-image"> 오늘 뭐 먹지?</a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a class="active" href="./index.html">홈</a>
+      <a href="./recommend.html">메뉴 추천</a>
+      <a href="./list.html">메뉴 목록</a>
+    </nav>
+    <div id="auth-area" class="auth-area"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">오늘의 한 끼를 더 즐겁게</span>
+        <h1>오늘 뭐 먹을지<br><em>고민된다면?</em></h1>
+        <p>예산과 취향에 맞춰 오늘의 메뉴를 찾아보세요.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="./recommend.html">맞춤 메뉴 추천받기</a>
+          <button class="button button-ghost" id="random-home" type="button">랜덤 메뉴 뽑기 ↗</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="오늘의 메뉴를 고르는 일러스트">
+        <div class="art-spark spark-one">✦</div>
+        <div class="art-spark spark-two">✿</div>
+        <div class="plate">
+          <div class="plate-food"><img src="./images/menus/salad.svg" alt="" width="185" height="185"></div>
+        </div>
+        <div class="art-note">맛있는<br>한 끼!</div>
+        <div class="art-caption">오늘의 기분에 딱 맞게</div>
+      </div>
+    </section>
+
+    <section class="content-section container">
+      <div class="section-heading">
+        <div><span class="eyebrow">오늘의 한 끼</span><h2>오늘의 추천 메뉴</h2></div>
+        <a class="text-link" href="./list.html">메뉴 더 보기 →</a>
+      </div>
+      <div id="today-pick" class="featured-card" aria-live="polite"><p>추천 메뉴를 불러오는 중이에요.</p></div>
+      <button id="next-today" class="button button-ghost" type="button" hidden>다른 메뉴 추천받기 ↻</button>
+      <noscript><p>추천 기능을 사용하려면 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+
+    <section class="how-section">
+      <div class="container">
+        <div class="section-heading centered">
+          <div><span class="eyebrow">이용 방법</span><h2>메뉴 추천은 이렇게!</h2><p>간단한 조건만 선택하면 나에게 어울리는 메뉴를 찾을 수 있어요.</p></div>
+        </div>
+        <div class="steps">
+          <article class="step-card"><span class="step-icon blue">₩</span><h3>예산 선택</h3><p>오늘 사용할 금액을 정해요.</p></article>
+          <article class="step-card"><span class="step-icon mint">♡</span><h3>식사 상황</h3><p>아침, 점심, 저녁 또는 야식·안주를 선택해요.</p></article>
+          <article class="step-card"><span class="step-icon peach">✿</span><h3>취향 선택</h3><p>좋아하는 음식 종류와 취향을 골라요.</p></article>
+          <article class="step-card"><span class="step-icon lilac">✦</span><h3>메뉴 추천</h3><p>조건에 맞는 메뉴를 확인해요.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><strong>오늘 뭐 먹지?</strong><p>오늘의 메뉴 고민을 조금 더 즐겁게.</p></footer>
+</body>
+</html>

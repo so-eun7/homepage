@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입 | 오늘 뭐 먹지?</title>
+<link rel="stylesheet" href="./css/common.css">
+<script src="./config.local.js" defer></script>
+<script src="./js/config.js" defer></script>
+<script src="./js/common.js" defer></script>
+<script src="./js/cloud.js" defer></script>
+<script src="./js/auth.js" defer></script>
+</head>
+<body>
+<main class="auth-page">
+<form id="signup-form" class="auth-card"><a class="logo" href="./index.html">오늘 뭐 먹지?</a><h1>회원가입</h1><label>닉네임<input id="nickname" required maxlength="20"></label><label>이메일<input type="email" id="email" required></label><label>비밀번호<input type="password" id="password" required minlength="6"></label><button class="button button-primary" type="submit">회원가입</button><p id="auth-message" aria-live="polite"></p><a id="other-auth" href="./login.html">이미 회원이신가요? 로그인</a>
+<p class="small-note">서버 설정 없이 사용할 때는 이 브라우저의 체험 계정을 만들어요. 실제 비밀번호는 사용하지 마세요.</p></form>
+</main>
+</body>
+</html>

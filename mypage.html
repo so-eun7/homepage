@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이페이지 | 오늘 뭐 먹지?</title>
+<link rel="stylesheet" href="./css/common.css">
+<script src="./js/menu-data.js" defer></script>
+<script src="./config.local.js" defer></script>
+<script src="./js/config.js" defer></script>
+<script src="./js/common.js" defer></script>
+<script src="./js/cloud.js" defer></script>
+<script src="./js/mypage.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="./index.html"><img src="./images/logo/food-logo.svg" alt="" class="logo-image">오늘 뭐 먹지?</a>
+<nav class="main-nav"></nav><div id="auth-area" class="auth-area"></div>
+</header>
+<main class="container page-wrap"><div class="page-heading"><span class="eyebrow">나의 메뉴</span><h1>마이페이지</h1><p>나의 메뉴 취향과 식사 기록을 확인해요.</p></div>
+<section class="mypage-card" id="account-panel" hidden><h2>내 정보</h2><p id="my-email"></p>
+<form id="nickname-form" class="inline-form"><label>닉네임 변경<input id="my-nickname" maxlength="20" required></label><button class="button button-primary">저장</button>
+</form>
+<p id="profile-status" role="status"></p>
+</section>
+<section class="mypage-card" id="expenses-panel" hidden><h2>이번 달 실제 식비</h2><strong class="monthly-total" id="monthly-total"></strong>
+</section>
+<section class="mypage-card"><h2>즐겨찾기</h2><p class="small-note" id="guest-note" hidden>로그인하지 않은 즐겨찾기는 이 브라우저에 저장돼요. 식사 기록을 남기려면 <a href="./login.html" class="text-link">로그인</a>해 주세요.</p><a id="view-all-saved" class="text-link" href="./list.html?saved=1">음식 목록에서 즐겨찾기 보기 →</a><div class="menu-grid" id="favorite-list"></div>
+</section>
+<section class="mypage-card"><h2>최근 추천 기록</h2><div id="my-recommendations"></div>
+</section>
+<section class="mypage-card" id="meals-panel" hidden><h2>최근 식사 기록</h2><p id="meal-load-status" role="status"></p><div id="my-meals"></div>
+</section>
+</main>
+<footer class="site-footer">오늘의 메뉴 고민을 조금 더 즐겁게.</footer>
+</body>
+</html>

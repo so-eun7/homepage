@@ -1,0 +1,6 @@
+.filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 auto 20px; }
+.filter-chip { border: 1px solid var(--line); background: white; color: var(--muted); padding: 9px 19px; border-radius: 30px; font-weight: 600; transition: .2s; }
+.filter-chip:hover,.filter-chip.active { background: #dff0e6; color: #56856f; border-color: #c6e2d1; }
+.result-count { color: var(--muted); font-size: .9rem; margin: 15px 0; }
+#saved-only { margin-bottom: 10px; }
+.filter-bar { justify-content: flex-start; }

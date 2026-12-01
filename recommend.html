@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 뭐 먹지? | 메뉴 추천</title>
+<link rel="stylesheet" href="./css/common.css">
+<link rel="stylesheet" href="./css/recommend.css">
+<script src="./js/menu-data.js" defer></script>
+<script src="./config.local.js" defer></script>
+<script src="./js/config.js" defer></script>
+<script src="./js/common.js" defer></script>
+<script src="./js/cloud.js" defer></script>
+<script src="./js/recommend.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="./index.html"><img src="./images/logo/food-logo.svg" alt="" class="logo-image">오늘 뭐 먹지?</a>
+<nav class="main-nav" aria-label="주요 메뉴"></nav><div id="auth-area" class="auth-area"></div>
+</header>
+<main class="container page-wrap"><div class="page-heading"><span class="eyebrow">나에게 맞는 메뉴 찾기</span><h1>메뉴 추천받기</h1><p>식사 시간과 예산, 취향을 골라보세요.</p></div>
+<form id="recommend-form" class="recommend-form">
+<fieldset class="choice-group"><legend>01 식사 시간</legend><div class="choice-grid"><label class="choice"><input type="radio" name="time" value="breakfast"><span>아침</span></label><label class="choice"><input type="radio" name="time" value="lunch" checked><span>점심</span></label><label class="choice"><input type="radio" name="time" value="dinner"><span>저녁</span></label><label class="choice"><input type="radio" name="time" value="late"><span>야식</span></label><label class="choice"><input type="radio" name="time" value="side"><span>안주</span></label><label class="choice"><input type="radio" name="time" value="snack"><span>간식</span></label></div>
+</fieldset>
+<fieldset class="choice-group"><legend>02 예산</legend><div class="choice-grid"><label class="choice"><input type="radio" name="budget" value="5000"><span>5,000원 이하</span></label><label class="choice"><input type="radio" name="budget" value="10000" checked><span>10,000원 이하</span></label><label class="choice"><input type="radio" name="budget" value="15000"><span>15,000원 이하</span></label><label class="choice"><input type="radio" name="budget" value="20000"><span>20,000원 이하</span></label><label class="choice"><input type="radio" name="budget" value="30000"><span>30,000원 이하</span></label><label class="choice"><input type="radio" name="budget" value="50000"><span>50,000원 이하</span></label><label class="choice"><input type="radio" name="budget" value="over50000"><span>50,000원 이상</span></label><label class="choice"><input type="radio" name="budget" value="custom"><span>직접 입력</span></label></div><div class="budget-custom" id="custom-budget" hidden>
+  <label>직접 입력한 예산(원)<input id="budget-amount" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 12000" disabled></label>
+  <label>비교 기준<select id="budget-mode" disabled><option value="max">입력한 금액 이하</option><option value="min">입력한 금액 이상</option></select></label>
+</div><p class="small-note">예상 가격으로 비교하며 경계 금액을 포함해요.</p>
+</fieldset>
+<fieldset class="choice-group"><legend>03 음식 종류 <small>여러 개 선택 가능</small></legend><div class="choice-grid" id="recommend-categories"></div><p class="small-note">선택한 종류를 모두 만족해야 해요. 선택하지 않으면 전체를 검색해요.</p>
+</fieldset>
+<fieldset class="choice-group"><legend>04 음식 취향 <small>선택한 취향을 모두 적용</small></legend><div class="choice-grid"><label class="choice"><input type="checkbox" name="taste" value="meat"><span>고기</span></label><label class="choice"><input type="checkbox" name="taste" value="vegetarian"><span>채식</span></label><label class="choice"><input type="checkbox" name="taste" value="seafood"><span>해산물</span></label><label class="choice"><input type="checkbox" name="taste" value="spicy"><span>매콤한 음식</span></label><label class="choice"><input type="checkbox" name="taste" value="mild"><span>담백한 음식</span></label><label class="choice"><input type="checkbox" name="taste" value="sweet"><span>달콤한 음식</span></label><label class="choice"><input type="checkbox" name="taste" value="salty"><span>짭짤한 음식</span></label><label class="choice"><input type="checkbox" name="taste" value="soup"><span>국물 요리</span></label><label class="choice"><input type="checkbox" name="taste" value="noodle"><span>면 요리</span></label><label class="choice"><input type="checkbox" name="taste" value="rice"><span>밥 요리</span></label><label class="choice"><input type="checkbox" name="taste" value="light"><span>가벼운 음식</span></label><label class="choice"><input type="checkbox" name="taste" value="hearty"><span>든든한 음식</span></label></div>
+</fieldset><button class="button button-primary submit-button" type="submit">내 조건으로 메뉴 찾기 ✨</button>
+</form>
+<section id="recommend-result" class="result-section" aria-live="polite" hidden>
+</section>
+</main>
+<footer class="site-footer">오늘의 메뉴 고민을 조금 더 즐겁게.</footer>
+</body>
+</html>

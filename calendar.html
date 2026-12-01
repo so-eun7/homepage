@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 뭐 먹지? | 식사 캘린더</title>
+<link rel="stylesheet" href="./css/common.css">
+<script src="./js/menu-data.js" defer></script>
+<script src="./config.local.js" defer></script>
+<script src="./js/config.js" defer></script>
+<script src="./js/common.js" defer></script>
+<script src="./js/cloud.js" defer></script>
+<script src="./js/calendar.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="./index.html"><img src="./images/logo/food-logo.svg" alt="" class="logo-image">오늘 뭐 먹지?</a>
+<nav class="main-nav"></nav><div id="auth-area" class="auth-area"></div>
+</header>
+<main class="container page-wrap"><div class="page-heading"><span class="eyebrow">식사 기록</span><h1>나의 식사 캘린더</h1><p>실제로 먹은 음식과 지출을 날짜별로 기록해요.</p></div>
+<section class="calendar-panel"><div class="calendar-top"><button class="small-button" id="prev-month">← 이전 달</button><h2 id="month-title"></h2><button class="small-button" id="next-month">다음 달 →</button></div><div class="calendar-grid" id="calendar-grid"></div>
+</section>
+<section class="calendar-records"><h2 id="selected-date-title">날짜를 선택해 주세요</h2><div id="selected-records"></div>
+<form id="meal-form" class="inline-form"><label>먹은 음식<select id="meal-menu" required></select></label><label>날짜<input id="meal-date" type="date" required></label><label>실제 지출 금액<input id="meal-price" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required></label><button class="button button-primary" type="submit">식사 기록 추가</button>
+</form>
+<p id="meal-status" class="small-note" role="status"></p>
+</section>
+</main>
+<footer class="site-footer">오늘의 메뉴 고민을 조금 더 즐겁게.</footer>
+</body>
+</html>

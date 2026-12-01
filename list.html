@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 뭐 먹지? | 음식 목록</title>
+<link rel="stylesheet" href="./css/common.css">
+<link rel="stylesheet" href="./css/list.css">
+<script src="./js/menu-data.js" defer></script>
+<script src="./config.local.js" defer></script>
+<script src="./js/config.js" defer></script>
+<script src="./js/common.js" defer></script>
+<script src="./js/cloud.js" defer></script>
+<script src="./js/list.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="./index.html"><img src="./images/logo/food-logo.svg" alt="" class="logo-image">오늘 뭐 먹지?</a>
+<nav class="main-nav"></nav><div id="auth-area" class="auth-area"></div>
+</header>
+<main class="container page-wrap"><div class="page-heading"><span class="eyebrow">메뉴 모음</span><h1>음식 목록</h1><p>먹고 싶은 메뉴를 검색하고 카테고리별로 살펴보세요.</p></div><label class="search-label" for="menu-search">메뉴 검색</label><input id="menu-search" class="search-input" type="search" placeholder="음식 이름을 입력하세요"><div class="filter-bar" id="category-filters" aria-label="음식 종류"></div>
+<button id="saved-only" class="filter-chip" type="button" aria-pressed="false">♥ 즐겨찾기만 보기</button>
+<p class="price-note">예상 가격은 1,000원 단위의 참고값이에요. 실제 판매 가격은 매장·지역·양에 따라 달라져요.</p><p class="result-count" id="menu-count" aria-live="polite"></p><div class="menu-grid" id="menu-grid"></div>
+</main>
+<footer class="site-footer">오늘의 메뉴 고민을 조금 더 즐겁게.</footer>
+</body>
+</html>

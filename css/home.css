@@ -1,0 +1,40 @@
+.hero { width: min(1240px, 94%); margin: 28px auto 0; min-height: 430px; border-radius: 30px; padding: 60px 8%; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 30px; overflow: hidden; background: linear-gradient(115deg, #edf6f8 0%, #edf7f1 54%, #fff0ed 100%); }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.2; letter-spacing: -.07em; margin: 13px 0; color: #465653; }
+.hero h1 em { color: var(--mint-deep); font-style: normal; }
+.hero-copy p { color: var(--muted); font-size: 1.08rem; margin-bottom: 25px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+.hero-art { height: 300px; position: relative; display: grid; place-items: center; }
+.plate { width: 245px; height: 245px; border-radius: 50%; background: #fff; box-shadow: 0 20px 45px rgba(83,130,112,.13); display: grid; place-items: center; border: 13px solid #e4f0e9; transform: rotate(-8deg); }
+.plate-food { width: 185px; height: 185px; border-radius: 50%; display: grid; place-items: center; font-size: 6.2rem; background: radial-gradient(circle, #fff8e6 0 45%, #f5dfc8 46% 70%, #e7f0e8 71%); }
+.art-note { position: absolute; right: 3%; top: 16%; padding: 13px 18px; border-radius: 18px; background: white; color: var(--peach-deep); font-weight: 800; transform: rotate(7deg); box-shadow: var(--shadow); }
+.art-caption { position: absolute; bottom: 0; left: 14%; background: white; border-radius: 30px; padding: 8px 18px; color: var(--mint-deep); font-size: .85rem; }
+.art-spark { position: absolute; font-size: 2.3rem; color: var(--peach-deep); }
+.spark-one { left: 10%; top: 15%; }.spark-two { right: 10%; bottom: 14%; color: var(--sky-deep); }
+.content-section { padding-top: 68px; padding-bottom: 68px; }
+.featured-card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; overflow: hidden; background: white; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.featured-card img { width: 100%; height: 300px; object-fit: contain; }
+.featured-copy { padding: 35px; display: flex; flex-direction: column; justify-content: center; align-items: start; }
+.featured-copy h3 { font-size: 2rem; margin: 8px 0; }
+.featured-copy p { color: var(--muted); margin: 10px 0 20px; }
+.how-section { background: #edf5f0; padding: 60px 0 70px; }
+.centered { justify-content: center; text-align: center; }
+.centered p { color: var(--muted); margin-top: 7px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 30px; }
+.step-card { text-align: center; padding: 25px 15px; border-radius: 20px; background: rgba(255,255,255,.8); }
+.step-icon { width: 55px; height: 55px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 18px; font-size: 1.5rem; font-weight: 800; }
+.step-icon.blue { background: #e5f1f8; color: #78a9c7; }.step-icon.mint { background: #e3f1e8; color: #70a58d; }.step-icon.peach { background: #fff0eb; color: #d99483; }.step-icon.lilac { background: #eee9f5; color: #9a8cb5; }
+.step-card h3 { font-size: 1rem; margin-bottom: 5px; }.step-card p { font-size: .85rem; color: var(--muted); }
+@media(max-width:760px) { .hero { grid-template-columns: 1fr; padding: 42px 8%; text-align: center; }.hero-actions { justify-content: center; }.hero-art { height: 250px; }.plate { width: 205px; height: 205px; }.plate-food { width: 155px; height: 155px; }.featured-card { grid-template-columns: 1fr; }.featured-card img { height: 220px; }.steps { grid-template-columns: repeat(2,1fr); } }
+.plate-food { background: #fff; }
+.plate-food img { width: 100%; height: 100%; object-fit: contain; }
+.featured-card .food-art { height: 260px; background: #f7fbf8; border-radius: 18px; overflow: hidden; }
+.featured-copy { padding: 16px; min-width: 0; }
+.featured-copy .price-note { margin-top: 0; color: #657970; }
+#next-today { margin-top: 12px; }
+@media (max-width: 760px) {
+  .featured-card { grid-template-columns: 1fr; gap: 8px; }
+  .featured-card .food-art { height: 200px; }
+  .hero { min-height: auto; }
+  .content-section { padding-block: 40px; }
+}
+.featured-card .food-art img { height: 100%; }
